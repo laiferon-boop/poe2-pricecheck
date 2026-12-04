@@ -1,0 +1,55 @@
+/* Окно гайда по актам: то же дымчатое стекло, что у прайсчекера, — узкая колонка в углу экрана игры. */
+@font-face { font-family: Fontin; src: url(../fonts/Fontin-Regular.ttf); }
+@font-face { font-family: FontinSC; src: url(../fonts/Fontin-SmallCaps.ttf); }
+:root {
+  --text: #eef1f2; --dim: #a9b3ba; --gold: #f3c56e; --line: rgba(214, 196, 158, .22);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #161b1f; color: var(--text); overflow: hidden; }
+body { font: 13.5px/1.35 "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; user-select: none; }
+#g { background: radial-gradient(120% 60% at 50% -10%, rgba(214, 196, 158, .14), transparent 60%), linear-gradient(#20272d, #161b1f);
+  border: 1px solid var(--line); border-radius: 12px; padding: 8px 11px 9px; }
+header { display: flex; align-items: center; gap: 6px; }
+.where { flex: 1; font-family: FontinSC, serif; font-size: 13px; color: var(--dim); letter-spacing: .4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+header button { background: transparent; border: none; color: var(--dim); font-size: 13px; width: 22px; height: 20px; border-radius: 5px; cursor: pointer; padding: 0; }
+header button:hover { background: rgba(255, 255, 255, .08); color: var(--text); }
+#zone { font-family: Fontin, serif; font-size: 18px; color: #f6e7c4; text-shadow: 0 1px 2px #000; margin: 1px 0 6px; animation: rise .3s var(--ease) both; }
+#steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+#steps li { position: relative; padding: 4px 8px 4px 20px; border-radius: 7px; background: rgba(255, 255, 255, .035); animation: rise .3s var(--ease) both; }
+#steps li:nth-child(2) { animation-delay: .03s; } #steps li:nth-child(3) { animation-delay: .06s; }
+#steps li:nth-child(4) { animation-delay: .09s; } #steps li:nth-child(5) { animation-delay: .12s; }
+#steps li::before { content: ""; position: absolute; left: 8px; top: 11px; width: 5px; height: 5px; border-radius: 50%; background: var(--dim); }
+#steps .t { display: block; }
+#steps .r { display: block; overflow-wrap: anywhere; font-size: 12.5px; color: #c7d0d6; margin-top: 1px; }
+#steps .o { display: inline-block; font-size: 11px; color: var(--dim); margin-top: 2px; letter-spacing: .3px; }
+#steps li.key { background: rgba(243, 197, 110, .1); box-shadow: inset 0 0 0 1px rgba(243, 197, 110, .28); }
+#steps li.key::before { background: var(--gold); }
+#steps li.key .r { color: var(--gold); font-weight: 600; }
+#steps li.opt:not(.key) .t { color: #c9d1d6; }
+#next { margin-top: 6px; font-size: 12px; color: var(--dim); }
+#next:empty { display: none; }
+#next b { color: var(--text); font-weight: 600; }
+body.folded #steps, body.folded #next { display: none; }
+body.folded #zone { margin-bottom: 0; }
+@keyframes rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+header { cursor: grab; touch-action: none; }
+body.drag header { cursor: grabbing; }
+body.drag #g { box-shadow: 0 0 0 1px rgba(243, 197, 110, .45); }
+
+#xp { font-size: 12px; color: var(--dim); margin: -3px 0 6px; line-height: 1.4; }
+#xp:empty { display: none; }
+#xp b { color: var(--text); }
+#xp .ok { color: #92d681; }
+#xp .bad { color: #ff8d7a; }
+body.folded #xp { margin-bottom: 0; }
+
+/* награды цветом игры */
+#steps .r { color: #c7d0d6; }
+#steps .rw.gem { color: #46c9bd; font-weight: 600; }
+#steps .rw.perm { color: var(--gold); font-weight: 600; }
+#steps .rw.loot { color: #d9c89a; }
+#steps .sep { color: var(--dim); }
+#steps li.key .r { font-weight: 400; color: #c7d0d6; }

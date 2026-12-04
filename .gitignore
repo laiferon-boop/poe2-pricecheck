@@ -1,0 +1,9 @@
+# личное и генерируемое — не в репозиторий
+config.json
+cache/
+node_modules/
+__pycache__/
+*.pyc
+# сборка лежит рядом: ..\poe2-pricecheck-build
+build/
+dist/
